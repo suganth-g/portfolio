@@ -103,16 +103,27 @@ export default function Skills() {
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.5 }}
     >
-      {skillGroups.map((group) => (
-        <div key={group.heading}>
+      {skillGroups.map((group, gIdx) => (
+        <motion.div
+          key={group.heading}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, delay: gIdx * 0.08 }}
+        >
           <h3 className="text-lg sm:text-xl font-bold font-heading text-white mb-6">
             {group.heading}
           </h3>
           <div className="flex flex-wrap items-start gap-8 sm:gap-10">
-            {group.items.map((item) => (
-              <div
+            {group.items.map((item, idx) => (
+              <motion.div
                 key={item.name}
-                className="flex flex-col items-center justify-center w-20 text-white hover:opacity-75 transition-opacity"
+                initial={{ opacity: 0, scale: 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.07 }}
+                whileHover={{ y: -5, scale: 1.08 }}
+                className="flex flex-col items-center justify-center w-20 text-white cursor-default"
               >
                 <div className="mb-2 flex items-center justify-center h-9">
                   {item.icon}
@@ -120,10 +131,10 @@ export default function Skills() {
                 <span className="text-[11px] sm:text-xs text-[#B3B3B3] text-center leading-tight">
                   {item.name}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       ))}
     </motion.div>
   )

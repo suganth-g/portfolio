@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import Loader from './components/Loader'
+import WelcomeIntro from './components/WelcomeIntro'
+import BackgroundFX from './components/BackgroundFX'
 import Navbar from './components/Navbar'
 import LeftSidebar from './components/LeftSidebar'
 import RightSidebar from './components/RightSidebar'
@@ -11,6 +13,9 @@ import Projects from './components/Projects'
 import Contact from './components/Contact'
 
 function MainLayout() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
+
   const scrollTo = (id) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -18,17 +23,25 @@ function MainLayout() {
 
   return (
     <motion.div
-      className="flex flex-col text-white min-h-screen w-full bg-black"
+      className="relative flex flex-col text-white min-h-screen w-full bg-black"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
     >
+      <BackgroundFX />
+
+      {/* Top white scroll progress bar */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] bg-white origin-left z-[60]"
+        style={{ scaleX }}
+      />
+
       <Navbar onNavigate={scrollTo} />
 
       <LeftSidebar />
       <RightSidebar show={true} />
 
-      <main className="w-full flex-1 px-4 sm:px-8 md:px-16">
+      <main className="relative z-10 w-full flex-1 px-4 sm:px-8 md:px-16">
         <section id="home">
           <Hero />
         </section>
@@ -54,15 +67,17 @@ function MainLayout() {
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true)
+  const [stage, setStage] = useState('loader')
 
   return (
     <AnimatePresence mode="wait">
-      {loading ? (
-        <Loader key="loader" onDone={() => setLoading(false)} />
-      ) : (
-        <MainLayout key="main" />
+      {stage === 'loader' && (
+        <Loader key="loader" onDone={() => setStage('welcome')} />
       )}
+      {stage === 'welcome' && (
+        <WelcomeIntro key="welcome" onComplete={() => setStage('main')} />
+      )}
+      {stage === 'main' && <MainLayout key="main" />}
     </AnimatePresence>
   )
 }

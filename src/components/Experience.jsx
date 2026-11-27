@@ -64,12 +64,19 @@ export default function Experience() {
               <button
                 key={tab.id}
                 onClick={() => setActiveId(tab.id)}
-                className={`text-left px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 border-b-2 md:border-b-0 md:border-l-2 ${
+                className={`relative text-left px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#111111] border-white text-white font-medium'
-                    : 'bg-black border-transparent text-[#B3B3B3] hover:text-white hover:bg-[#0A0A0A]'
+                    ? 'bg-[#111111] text-white font-medium'
+                    : 'bg-black text-[#B3B3B3] hover:text-white hover:bg-[#0A0A0A]'
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeExpIndicator"
+                    className="hidden md:block absolute left-0 top-0 bottom-0 w-0.5 bg-white"
+                    transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                  />
+                )}
                 {tab.label}
               </button>
             )
@@ -81,10 +88,10 @@ export default function Experience() {
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -10 }}
+              transition={{ duration: 0.25 }}
             >
               <h3 className="text-lg sm:text-xl font-semibold font-heading text-[#B3B3B3] mb-1">
                 {current.role}{' '}
@@ -95,13 +102,16 @@ export default function Experience() {
               </p>
               <ul className="space-y-2.5">
                 {current.points.map((point, idx) => (
-                  <li
+                  <motion.li
                     key={idx}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: idx * 0.08 }}
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-[#B3B3B3] leading-relaxed"
                   >
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-white flex-shrink-0" />
                     <span>{point}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </motion.div>

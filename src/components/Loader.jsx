@@ -72,8 +72,8 @@ export default function Loader({ onDone }) {
         </div>
 
         {/* Code area */}
-        <div className="bg-black p-4 font-mono text-sm h-64 overflow-hidden">
-          <div className="h-full overflow-y-auto">
+        <div className="bg-black p-4 font-mono text-sm h-72 overflow-hidden">
+          <div className="h-full overflow-hidden">
             {displayedLines.map((line, i) => (
               <div key={i} className="flex">
                 <div className="text-[#666666] w-8 flex-shrink-0 text-right pr-2 select-none">

@@ -202,15 +202,19 @@ export default function Projects() {
                 className={`flex flex-col ${
                   isReversed ? 'md:flex-row-reverse' : 'md:flex-row'
                 } items-center gap-8`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: isReversed ? 24 : -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
               >
                 {/* Preview Image */}
-                <div className="w-full md:w-1/2">
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25 }}
+                  className="w-full md:w-1/2"
+                >
                   <ProjectPreview type={project.id} />
-                </div>
+                </motion.div>
 
                 {/* Details */}
                 <div
@@ -269,14 +273,15 @@ export default function Projects() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {ongoingProjects.map((item) => (
+          {ongoingProjects.map((item, idx) => (
             <motion.div
               key={item.title}
-              className="border border-[#222222] bg-black p-5 flex flex-col justify-between hover:border-[#444444] transition-colors"
-              initial={{ opacity: 0, y: 16 }}
+              className="border border-[#222222] bg-black p-5 flex flex-col justify-between hover:border-white/50 transition-colors"
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -316,14 +321,15 @@ export default function Projects() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {achievements.map((item) => (
+          {achievements.map((item, idx) => (
             <motion.div
               key={item.title}
-              className="border border-[#222222] bg-black p-5 hover:border-[#444444] transition-colors"
-              initial={{ opacity: 0, y: 16 }}
+              className="border border-[#222222] bg-black p-5 hover:border-white/50 transition-colors"
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
             >
               <h3 className="text-sm sm:text-base font-bold font-heading text-white mb-0.5">
                 {item.title}

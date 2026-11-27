@@ -57,13 +57,20 @@ export default function Navbar({ onNavigate }) {
           <button
             key={link.id}
             onClick={() => handleNav(link.id)}
-            className={`text-xs lg:text-sm font-medium transition-colors duration-200 ${
+            className={`relative py-1 text-xs lg:text-sm font-medium transition-colors duration-200 ${
               active === link.id
                 ? 'text-white font-semibold'
                 : 'text-[#B3B3B3] hover:text-white'
             }`}
           >
             {link.label}
+            {active === link.id && (
+              <motion.span
+                layoutId="navActiveUnderline"
+                className="absolute left-0 right-0 -bottom-0.5 h-px bg-white"
+                transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              />
+            )}
           </button>
         ))}
 
