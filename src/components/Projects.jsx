@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 
 function ProjectPreview({ type }) {
-  if (type === 'stream') {
+  if (type === 'payroute') {
     return (
       <div className="w-full aspect-video bg-[#0A0A0A] border border-[#222222] p-3 flex flex-col justify-between select-none">
         <div className="flex items-center justify-between border-b border-[#222222] pb-2">
@@ -11,23 +11,29 @@ function ProjectPreview({ type }) {
             <span className="w-2 h-2 rounded-full bg-[#333333]" />
             <span className="w-2 h-2 rounded-full bg-[#333333]" />
           </div>
-          <span className="text-[10px] font-mono text-[#B3B3B3]">stream.sync · 90% less desync</span>
+          <span className="text-[10px] font-mono text-[#B3B3B3]">payroute.engine · smart routing</span>
         </div>
-        <div className="grid grid-cols-3 gap-2 my-2 flex-1">
-          <div className="col-span-2 bg-[#111111] border border-[#222222] flex flex-col items-center justify-center p-2">
-            <div className="w-8 h-8 rounded-full border border-white flex items-center justify-center mb-1">
-              <div className="w-0 h-0 border-t-[5px] border-t-transparent border-l-[8px] border-l-white border-b-[5px] border-b-transparent ml-0.5" />
-            </div>
-            <div className="w-full h-1 bg-[#222222] mt-2">
-              <div className="w-2/3 h-full bg-blue-500" />
-            </div>
+        <div className="grid grid-cols-3 gap-2 my-2">
+          <div className="bg-[#111111] border border-[#222222] p-2">
+            <div className="text-[9px] text-[#B3B3B3]">Gateways</div>
+            <div className="text-sm font-bold text-white">Multi-GW</div>
           </div>
-          <div className="bg-[#111111] border border-[#222222] p-2 flex flex-col gap-1.5">
-            <div className="text-[9px] font-semibold text-white">Room Chat</div>
-            <div className="h-2 bg-[#222222] w-full" />
-            <div className="h-2 bg-[#222222] w-4/5" />
-            <div className="h-2 bg-[#222222] w-3/4" />
-            <div className="mt-auto text-[8px] font-mono text-[#B3B3B3]">Socket.IO · Redis</div>
+          <div className="bg-[#111111] border border-[#222222] p-2">
+            <div className="text-[9px] text-[#B3B3B3]">Success Rate</div>
+            <div className="text-sm font-bold text-blue-500">99.4%</div>
+          </div>
+          <div className="bg-[#111111] border border-[#222222] p-2">
+            <div className="text-[9px] text-[#B3B3B3]">Failover</div>
+            <div className="text-sm font-bold text-white">Safe Retry</div>
+          </div>
+        </div>
+        <div className="space-y-1.5 border-t border-[#222222] pt-2">
+          <div className="flex justify-between text-[9px] text-[#B3B3B3]">
+            <span>Routing · Monitoring · Analytics</span>
+            <span className="font-mono">Spring Boot · PostgreSQL</span>
+          </div>
+          <div className="w-full h-1.5 bg-[#222222]">
+            <div className="w-5/6 h-full bg-blue-500" />
           </div>
         </div>
       </div>
@@ -97,18 +103,18 @@ function ProjectPreview({ type }) {
 
 const featuredProjects = [
   {
-    id: 'stream',
-    category: 'Featured Project · 2 months',
-    title: 'Stream – Real-Time Collaborative Video Platform',
+    id: 'payroute',
+    category: 'Featured Project · In Development',
+    title: 'PayRoute – Intelligent Payment Orchestration Engine',
     description:
-      'Built a platform enabling multiple users to watch YouTube videos synchronously with friends. Implemented real-time synchronization using Socket.IO, reduced video desynchronization by 90%, and used Redis session management.',
+      'A smart payment routing and gateway management platform acting as an intelligent layer between merchants and payment providers—selecting suitable gateways, tracking payment attempts, and handling gateway failures safely.',
     highlights: [
-      'Built a platform enabling multiple users to watch YouTube videos synchronously.',
-      'Implemented real-time synchronization using Socket.IO.',
-      'Reduced video desynchronization by 90%.',
-      'Used Redis session management.',
+      'Smart Gateway Routing & Monitoring: Select gateways by availability and performance while tracking health, response time, and success rates.',
+      'Payment Tracking & Failure Handling: Monitor attempt history with safe retry and fallback mechanisms to prevent duplicate processing.',
+      'Analytics & Merchant Management: Visualize transaction volume, payment success rates, and merchant activity.',
+      'Role & Architecture: Designed and developed the React/TypeScript frontend (dashboard layout, reusable UI, transaction monitoring) with planned Java Spring Boot & PostgreSQL integration (Redis, Apache Kafka, Docker).',
     ],
-    tech: ['React', 'Node.js', 'Socket.IO', 'TypeScript'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Java', 'Spring Boot', 'PostgreSQL', 'Redis', 'Kafka', 'Docker'],
   },
   {
     id: 'campus',
@@ -253,12 +259,23 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <button
-                    onClick={() => setExpandedId(isExpanded ? null : project.id)}
-                    className="border border-white bg-black text-white px-4 py-1.5 text-xs font-medium hover:bg-white hover:text-black transition-colors duration-200"
-                  >
-                    {isExpanded ? 'Hide Details' : 'Details'}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => setExpandedId(isExpanded ? null : project.id)}
+                      className="border border-white bg-black text-white px-4 py-1.5 text-xs font-medium hover:bg-white hover:text-black transition-colors duration-200"
+                    >
+                      {isExpanded ? 'Hide Details' : 'Details'}
+                    </button>
+
+                    <a
+                      href={project.url || '#'}
+                      target={project.url ? '_blank' : undefined}
+                      rel={project.url ? 'noopener noreferrer' : undefined}
+                      className="border border-blue-500 bg-black text-blue-400 px-4 py-1.5 text-xs font-medium hover:bg-blue-500 hover:text-white transition-colors duration-200"
+                    >
+                      Visit Project
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             )
