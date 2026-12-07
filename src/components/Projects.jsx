@@ -40,31 +40,31 @@ function ProjectPreview({ type }) {
     )
   }
 
-  if (type === 'campus') {
+  if (type === 'hireflow') {
     return (
       <div className="w-full aspect-video bg-[#0A0A0A] border border-[#222222] p-3 flex flex-col justify-between select-none">
         <div className="flex items-center justify-between border-b border-[#222222] pb-2">
-          <span className="text-[10px] font-semibold text-white">Campus Management</span>
-          <span className="text-[9px] font-mono text-[#B3B3B3] border border-[#222222] px-1.5 py-0.5">JWT · RBAC</span>
+          <span className="text-[10px] font-semibold text-white">HireFlow · AI Recruitment</span>
+          <span className="text-[9px] font-mono text-[#B3B3B3] border border-[#222222] px-1.5 py-0.5">Unified Platform</span>
         </div>
         <div className="grid grid-cols-3 gap-2 my-2">
           <div className="bg-[#111111] border border-[#222222] p-2">
-            <div className="text-[9px] text-[#B3B3B3]">Staff Tracked</div>
-            <div className="text-sm font-bold text-white">100+</div>
+            <div className="text-[9px] text-[#B3B3B3]">Screening</div>
+            <div className="text-sm font-bold text-white">AI-Powered</div>
           </div>
           <div className="bg-[#111111] border border-[#222222] p-2">
-            <div className="text-[9px] text-[#B3B3B3]">Retrieval</div>
-            <div className="text-sm font-bold text-blue-500">-60%</div>
+            <div className="text-[9px] text-[#B3B3B3]">Assessments</div>
+            <div className="text-sm font-bold text-blue-500">Integrated</div>
           </div>
           <div className="bg-[#111111] border border-[#222222] p-2">
-            <div className="text-[9px] text-[#B3B3B3]">Access Tiers</div>
-            <div className="text-sm font-bold text-white">3 Roles</div>
+            <div className="text-[9px] text-[#B3B3B3]">Portals</div>
+            <div className="text-sm font-bold text-white">4 Roles</div>
           </div>
         </div>
         <div className="space-y-1.5 border-t border-[#222222] pt-2">
           <div className="flex justify-between text-[9px] text-[#B3B3B3]">
-            <span>Admin · Staff · Supervisor</span>
-            <span className="font-mono">MongoDB</span>
+            <span>Companies · HR · Interviewers · Candidates</span>
+            <span className="font-mono">Analytics</span>
           </div>
           <div className="w-full h-1.5 bg-[#222222]">
             <div className="w-4/5 h-full bg-white" />
@@ -117,18 +117,18 @@ const featuredProjects = [
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Java', 'Spring Boot', 'PostgreSQL', 'Redis', 'Kafka', 'Docker'],
   },
   {
-    id: 'campus',
-    category: 'Featured Project · 1 month',
-    title: 'Campus Management System',
+    id: 'hireflow',
+    category: 'Featured Project',
+    title: 'HireFlow – AI-Powered Recruitment Management Platform',
     description:
-      'Developed a centralized dashboard tracking 100+ staff members, reducing data retrieval time by 60%. Implemented JWT authentication and role-based access control for admin, staff, and supervisor.',
+      'A unified recruitment ecosystem that brings together job postings, AI-assisted resume screening, integrated coding assessments, interview scheduling, candidate evaluation, and recruitment analytics for companies, HR teams, interviewers, and candidates.',
     highlights: [
-      'Developed a centralized dashboard tracking 100+ staff members.',
-      'Reduced data retrieval time by 60%.',
-      'Implemented JWT authentication.',
-      'Added role-based access for admin, staff, and supervisor.',
+      'Centralized Recruitment Hub: Unifies job openings, application management, interview scheduling, and scattered feedback into one integrated platform.',
+      'Integrated Coding Assessments: Conducts programming challenges and tracks candidate programming histories without external tools.',
+      'Company & HR Analytics: Evaluates candidate performance and measures recruitment performance with centralized dashboards.',
+      'Candidate Portal: Enables candidates to build profiles, upload resumes, apply for jobs, solve coding challenges, attend interviews, and track application progress.',
     ],
-    tech: ['Node.js', 'MongoDB', 'JWT'],
+    tech: ['AI Screening', 'Coding Assessments', 'Interview Scheduling', 'Analytics'],
   },
   {
     id: 'uniquepaths',
