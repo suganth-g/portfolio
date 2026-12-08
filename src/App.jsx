@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import Loader from './components/Loader'
 import WelcomeIntro from './components/WelcomeIntro'
@@ -12,7 +12,7 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 
-function MainLayout() {
+function MainLayout({ theme, toggleTheme }) {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
 
@@ -23,20 +23,20 @@ function MainLayout() {
 
   return (
     <motion.div
-      className="relative flex flex-col text-white min-h-screen w-full bg-black"
+      className="relative flex flex-col text-[#111111] min-h-screen w-full bg-white"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
     >
       <BackgroundFX />
 
-      {/* Top white scroll progress bar */}
+      {/* Top scroll progress bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-white origin-left z-[60]"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#111111] origin-left z-[60]"
         style={{ scaleX }}
       />
 
-      <Navbar onNavigate={scrollTo} />
+      <Navbar onNavigate={scrollTo} theme={theme} toggleTheme={toggleTheme} />
 
       <LeftSidebar />
       <RightSidebar show={true} />
@@ -67,7 +67,24 @@ function MainLayout() {
 }
 
 export default function App() {
-  const [stage, setStage] = useState('loader')
+  const [stage, setStage] = useState('welcome')
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('portfolio-theme') || 'light'
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+    }
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+  }
 
   return (
     <AnimatePresence mode="wait">
@@ -77,7 +94,7 @@ export default function App() {
       {stage === 'welcome' && (
         <WelcomeIntro key="welcome" onComplete={() => setStage('main')} />
       )}
-      {stage === 'main' && <MainLayout key="main" />}
+      {stage === 'main' && <MainLayout key="main" theme={theme} toggleTheme={toggleTheme} />}
     </AnimatePresence>
   )
 }

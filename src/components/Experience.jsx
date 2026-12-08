@@ -26,17 +26,6 @@ const experienceTabs = [
       'Solved 400+ LeetCode problems in Data Structures and Algorithms.',
     ],
   },
-  {
-    id: 'schooling',
-    label: 'Schooling',
-    role: 'HSC & SSLC',
-    organization: 'Sri Vinayaga International School',
-    duration: '2021 – 2024 · Vaiyappamalai',
-    points: [
-      'HSC (Higher Secondary Certificate): 2023–2024 | 60%.',
-      'SSLC (Secondary School Leaving Certificate): 2021–2022 | 67%.',
-    ],
-  },
 ]
 
 export default function Experience() {
@@ -51,13 +40,13 @@ export default function Experience() {
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.5 }}
     >
-      <h2 className="text-xl sm:text-2xl font-bold font-heading text-white mb-8">
+      <h2 className="text-xl sm:text-2xl font-bold font-heading text-[#111111] mb-8">
         Where I&apos;ve Worked
       </h2>
 
       <div className="flex flex-col md:flex-row gap-6 md:gap-10">
         {/* Left Column: Vertical Tab List */}
-        <div className="flex md:flex-col overflow-x-auto md:overflow-visible md:w-44 flex-shrink-0 border-b md:border-b-0 border-[#222222]">
+        <div className="flex md:flex-col overflow-x-auto md:overflow-visible md:w-44 flex-shrink-0 border-b md:border-b-0 border-[#E5E7EB]">
           {experienceTabs.map((tab) => {
             const isActive = tab.id === activeId
             return (
@@ -66,8 +55,8 @@ export default function Experience() {
                 onClick={() => setActiveId(tab.id)}
                 className={`relative text-left px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#111111] text-white font-medium'
-                    : 'bg-black text-[#B3B3B3] hover:text-white hover:bg-[#0A0A0A]'
+                    ? 'bg-[#F3F4F6] text-[#111111] font-medium'
+                    : 'bg-white text-[#555555] hover:text-[#111111] hover:bg-[#F8F9FA]'
                 }`}
               >
                 {isActive && (
@@ -93,11 +82,11 @@ export default function Experience() {
               exit={{ opacity: 0, x: -10 }}
               transition={{ duration: 0.25 }}
             >
-              <h3 className="text-lg sm:text-xl font-semibold font-heading text-[#B3B3B3] mb-1">
+              <h3 className="text-lg sm:text-xl font-semibold font-heading text-[#555555] mb-1">
                 {current.role}{' '}
-                <span className="text-white font-bold">at {current.organization}</span>
+                <span className="text-[#111111] font-bold">at {current.organization}</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#B3B3B3] font-medium mb-4">
+              <p className="text-xs sm:text-sm text-[#555555] font-medium mb-4">
                 {current.duration}
               </p>
               <ul className="space-y-2.5">
@@ -107,7 +96,7 @@ export default function Experience() {
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: idx * 0.08 }}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[#B3B3B3] leading-relaxed"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[#555555] leading-relaxed"
                   >
                     <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-white flex-shrink-0" />
                     <span>{point}</span>

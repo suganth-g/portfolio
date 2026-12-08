@@ -11,12 +11,23 @@
   
   html {
     scroll-behavior: smooth;
+    font-size: 18px;
   }
 
   body {
     font-family: 'Roboto', sans-serif;
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  html.dark {
+    filter: invert(1) hue-rotate(180deg);
     background-color: #000000;
-    color: #ffffff;
+  }
+
+  html.dark img,
+  html.dark video {
+    filter: invert(1) hue-rotate(180deg);
   }
 }
 

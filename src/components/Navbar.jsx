@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Sun, Moon } from 'lucide-react'
 
 const navLinks = [
   { id: 'experience', label: 'Experience' },
@@ -8,7 +9,7 @@ const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ onNavigate, theme, toggleTheme }) {
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -39,14 +40,14 @@ export default function Navbar({ onNavigate }) {
 
   return (
     <nav
-      className={`w-full px-6 md:px-10 py-4 flex items-center justify-between bg-black sticky top-0 z-50 transition-all duration-200 ${
-        scrolled ? 'border-b border-[#222222]' : ''
+      className={`w-full px-6 md:px-10 py-4 flex items-center justify-between bg-white sticky top-0 z-50 transition-all duration-200 ${
+        scrolled ? 'border-b border-[#E5E7EB]' : ''
       }`}
     >
       {/* Left: Personal Logo / Name */}
       <button
         onClick={() => handleNav('home')}
-        className="text-white font-bold text-base md:text-lg font-heading tracking-tight hover:opacity-75 transition-opacity"
+        className="text-[#111111] font-bold text-base md:text-lg font-heading tracking-tight hover:opacity-75 transition-opacity"
       >
         Suganth G
       </button>
@@ -59,8 +60,8 @@ export default function Navbar({ onNavigate }) {
             onClick={() => handleNav(link.id)}
             className={`relative py-1 text-xs lg:text-sm font-medium transition-colors duration-200 ${
               active === link.id
-                ? 'text-white font-semibold'
-                : 'text-[#B3B3B3] hover:text-white'
+                ? 'text-[#111111] font-semibold'
+                : 'text-[#555555] hover:text-[#111111]'
             }`}
           >
             {link.label}
@@ -78,10 +79,19 @@ export default function Navbar({ onNavigate }) {
           href="/Suganth_G_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="border border-[#444444] bg-black text-white px-3.5 py-1.5 text-xs font-medium rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors duration-200"
+          className="border border-[#444444] bg-white text-[#111111] px-3.5 py-1.5 text-xs font-medium rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors duration-200"
         >
           Resume
         </a>
+
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle background mode"
+          title={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Mode'}
+          className="p-2 border border-[#E5E7EB] text-[#111111] hover:bg-[#F3F4F6] rounded-sm transition-colors flex items-center justify-center"
+        >
+          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
       </div>
 
       {/* Mobile hamburger */}
@@ -99,7 +109,7 @@ export default function Navbar({ onNavigate }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="absolute top-full left-0 w-full bg-black border-b border-[#222222] z-50 md:hidden"
+            className="absolute top-full left-0 w-full bg-white border-b border-[#E5E7EB] z-50 md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -109,8 +119,8 @@ export default function Navbar({ onNavigate }) {
               <button
                 key={link.id}
                 onClick={() => handleNav(link.id)}
-                className={`w-full text-left px-6 py-3.5 text-sm border-b border-[#222222] last:border-0 ${
-                  active === link.id ? 'text-white font-semibold bg-[#111111]' : 'text-[#B3B3B3] hover:text-white'
+                className={`w-full text-left px-6 py-3.5 text-sm border-b border-[#E5E7EB] last:border-0 ${
+                  active === link.id ? 'text-[#111111] font-semibold bg-[#F3F4F6]' : 'text-[#555555] hover:text-[#111111]'
                 }`}
               >
                 {link.label}
@@ -122,7 +132,7 @@ export default function Navbar({ onNavigate }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="inline-block border border-[#444444] bg-black text-white px-4 py-1.5 text-xs font-medium rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors"
+                className="inline-block border border-[#444444] bg-white text-[#111111] px-4 py-1.5 text-xs font-medium rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors"
               >
                 Resume
               </a>

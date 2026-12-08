@@ -54,16 +54,16 @@ export default function Loader({ onDone }) {
   const progress = Math.floor((lineIndex / codeLines.length) * 100)
 
   return (
-    <div className="w-full h-screen bg-black flex flex-col items-center justify-center p-4">
+    <div className="w-full h-screen bg-white flex flex-col items-center justify-center p-4">
       <motion.div
-        className="w-full max-w-lg bg-black border border-[#222222] rounded shadow-lg overflow-hidden"
+        className="w-full max-w-lg bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         {/* Title bar */}
-        <div className="bg-black border-b border-[#222222] px-4 py-2 flex items-center justify-between">
-          <div className="text-white font-mono text-sm">portfolio.cpp</div>
+        <div className="bg-white border-b border-[#E5E7EB] px-4 py-2 flex items-center justify-between">
+          <div className="text-[#111111] font-mono text-sm">portfolio.cpp</div>
           <div className="flex space-x-2">
             <div className="w-3 h-3 rounded-full border border-[#444444]" />
             <div className="w-3 h-3 rounded-full border border-[#444444]" />
@@ -72,14 +72,14 @@ export default function Loader({ onDone }) {
         </div>
 
         {/* Code area */}
-        <div className="bg-black p-4 font-mono text-sm h-72 overflow-hidden">
+        <div className="bg-white p-4 font-mono text-sm h-72 overflow-hidden">
           <div className="h-full overflow-hidden">
             {displayedLines.map((line, i) => (
               <div key={i} className="flex">
                 <div className="text-[#666666] w-8 flex-shrink-0 text-right pr-2 select-none">
                   {i + 1}
                 </div>
-                <div className="text-white whitespace-pre">{line}</div>
+                <div className="text-[#111111] whitespace-pre">{line}</div>
               </div>
             ))}
             {lineIndex < codeLines.length && (
@@ -93,11 +93,11 @@ export default function Loader({ onDone }) {
         </div>
 
         {/* Status bar */}
-        <div className="bg-black border-t border-[#222222] px-4 py-2 flex items-center justify-between">
+        <div className="bg-white border-t border-[#E5E7EB] px-4 py-2 flex items-center justify-between">
           <div className="text-blue-500 font-mono text-xs">
             {lineIndex >= codeLines.length ? 'Compiling: 100%' : `Typing: ${progress}%`}
           </div>
-          <div className="text-[#B3B3B3] font-mono text-xs">
+          <div className="text-[#555555] font-mono text-xs">
             {Math.floor(Math.random() * 100)}ms
           </div>
         </div>
@@ -111,8 +111,8 @@ export default function Loader({ onDone }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="text-white font-mono text-sm mb-2">Compiling...</div>
-          <div className="w-32 h-px bg-[#222222] relative">
+          <div className="text-[#111111] font-mono text-sm mb-2">Compiling...</div>
+          <div className="w-32 h-px bg-[#E5E7EB] relative">
             <motion.div
               className="absolute top-0 left-0 h-full bg-white"
               initial={{ width: 0 }}

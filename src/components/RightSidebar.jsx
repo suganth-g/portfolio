@@ -21,7 +21,7 @@ export default function RightSidebar({ show }) {
           <a href="mailto:suagnthg73@gmail.com" className="hover:opacity-60 transition-opacity">
             <div className="flex flex-col items-center gap-3">
               <div
-                className="text-[#B3B3B3] hover:text-white text-xs font-spacegrotesk transition-colors"
+                className="text-[#555555] hover:text-[#111111] text-xs font-spacegrotesk transition-colors"
                 style={{
                   writingMode: 'vertical-rl',
                   textOrientation: 'mixed',

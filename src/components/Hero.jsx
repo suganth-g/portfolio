@@ -165,20 +165,20 @@ export default function Hero() {
       <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-12">
         {/* Left Column */}
         <div className="w-full md:w-3/5 text-left">
-          <motion.p variants={fadeUp} className="text-xs sm:text-sm text-[#B3B3B3] font-medium mb-2">
+          <motion.p variants={fadeUp} className="text-xs sm:text-sm text-[#555555] font-medium mb-2">
             Hi, my name is
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white tracking-tight leading-tight mb-2"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-[#111111] tracking-tight leading-tight mb-2"
           >
             Suganth G
           </motion.h1>
 
           <motion.h2
             variants={fadeUp}
-            className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-[#B3B3B3] mb-5 leading-snug"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-[#555555] mb-5 leading-snug"
           >
             I&apos;m a{' '}
             <span className="text-blue-500">
@@ -189,7 +189,7 @@ export default function Hero() {
 
           <motion.p
             variants={fadeUp}
-            className="text-sm sm:text-base text-[#B3B3B3] leading-relaxed max-w-lg mb-7"
+            className="text-sm sm:text-base text-[#555555] leading-relaxed max-w-lg mb-7"
           >
             Aspiring Software Engineer with strong foundations in Core Java and Data
             Structures &amp; Algorithms. Passionate about problem solving and writing
@@ -245,7 +245,7 @@ export default function Hero() {
               href="/Suganth_G_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-[#444444] bg-black text-white px-3.5 py-1 text-xs font-medium uppercase tracking-wider rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors duration-200 ml-1"
+              className="border border-[#444444] bg-white text-[#111111] px-3.5 py-1 text-xs font-medium uppercase tracking-wider rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors duration-200 ml-1"
             >
               Resume
             </motion.a>
@@ -285,22 +285,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Subtle animated scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        className="hidden md:flex justify-center mt-14"
-      >
-        <motion.button
-          onClick={() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })}
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="text-[11px] font-mono text-[#666666] hover:text-white tracking-widest uppercase transition-colors"
-        >
-          Scroll &darr;
-        </motion.button>
-      </motion.div>
     </motion.div>
   )
 }
