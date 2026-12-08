@@ -67,7 +67,9 @@ function MainLayout({ theme, toggleTheme }) {
 }
 
 export default function App() {
-  const [stage, setStage] = useState('welcome')
+  const [stage, setStage] = useState(() => {
+    return localStorage.getItem('portfolio-visited') === 'true' ? 'welcome' : 'loader'
+  })
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('portfolio-theme') || 'light'
   })
@@ -92,7 +94,13 @@ export default function App() {
         <Loader key="loader" onDone={() => setStage('welcome')} />
       )}
       {stage === 'welcome' && (
-        <WelcomeIntro key="welcome" onComplete={() => setStage('main')} />
+        <WelcomeIntro
+          key="welcome"
+          onComplete={() => {
+            localStorage.setItem('portfolio-visited', 'true')
+            setStage('main')
+          }}
+        />
       )}
       {stage === 'main' && <MainLayout key="main" theme={theme} toggleTheme={toggleTheme} />}
     </AnimatePresence>
