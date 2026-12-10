@@ -6,18 +6,17 @@ const codeLines = [
   '',
   'public class Portfolio {',
   '  private String owner = "Suganth";',
-  '  private String role = "Java Developer";',
+  '  private List<String> skills = Arrays.asList("Java", "React");',
   '',
   '  public void load() {',
   '    System.out.println("Initializing " + owner + " Portfolio...");',
-  '    List<String> modules = Arrays.asList("Hero", "Experience", "Skills", "Projects");',
-  '    modules.forEach(m -> System.out.println("Loading module: " + m));',
-  '    System.out.println("Access granted. Opening portfolio...");',
+  '    skills.forEach(s -> System.out.println("Loaded: " + s));',
   '  }',
   '',
   '  public static void main(String[] args) {',
   '    Portfolio portfolio = new Portfolio();',
   '    portfolio.load();',
+  '    System.out.println("Ready!");',
   '  }',
   '}',
 ]
@@ -36,15 +35,15 @@ export default function Loader({ onDone }) {
     if (lineIndex >= codeLines.length) {
       const t = setTimeout(() => {
         setCompiling(true)
-        setTimeout(() => onDone(), 900)
-      }, 400)
+        setTimeout(() => onDone(), 700)
+      }, 300)
       return () => clearTimeout(t)
     }
 
     if (charIndex < currentLine.length) {
       const t = setTimeout(() => {
         setCharIndex(c => c + 1)
-      }, 12 + Math.random() * 10)
+      }, 6 + Math.random() * 4)
       return () => clearTimeout(t)
     }
 
@@ -52,7 +51,7 @@ export default function Loader({ onDone }) {
       const t = setTimeout(() => {
         setLineIndex(l => l + 1)
         setCharIndex(0)
-      }, 100)
+      }, 40)
       return () => clearTimeout(t)
     }
   }, [lineIndex, charIndex, currentLine.length, codeLines.length, onDone])
@@ -60,20 +59,34 @@ export default function Loader({ onDone }) {
   const progress = Math.floor((lineIndex / codeLines.length) * 100)
 
   return (
-    <div className="w-full h-screen bg-white flex flex-col items-center justify-center p-4">
+    <div className="relative w-full h-screen bg-white flex flex-col items-center justify-center p-4 overflow-hidden">
+      {/* Top & bottom sweeping black lines */}
       <motion.div
-        className="w-full max-w-2xl bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#111111] to-transparent"
+        initial={{ x: '-100%' }}
+        animate={{ x: '100%' }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#111111] to-transparent"
+        initial={{ x: '100%' }}
+        animate={{ x: '-100%' }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      <motion.div
+        className="relative w-full max-w-lg bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
+        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
       >
         {/* Title bar */}
         <div className="bg-white border-b border-[#E5E7EB] px-4 py-2 flex items-center justify-between">
           <div className="text-[#111111] font-mono text-sm">Portfolio.java</div>
           <div className="flex space-x-2">
-            <div className="w-3 h-3 rounded-full border border-[#444444]" />
-            <div className="w-3 h-3 rounded-full border border-[#444444]" />
-            <div className="w-3 h-3 rounded-full border border-[#444444]" />
+            <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
+            <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
+            <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
           </div>
         </div>
 
@@ -90,9 +103,9 @@ export default function Loader({ onDone }) {
             ))}
             {lineIndex < codeLines.length && (
               <motion.span
-                className="inline-block w-2 h-4 bg-white ml-1 relative -top-4"
+                className="inline-block w-2 h-4 bg-[#111111] ml-1 align-middle"
                 animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
+                transition={{ duration: 0.6, repeat: Infinity }}
               />
             )}
           </div>
@@ -100,7 +113,7 @@ export default function Loader({ onDone }) {
 
         {/* Status bar */}
         <div className="bg-white border-t border-[#E5E7EB] px-4 py-2 flex items-center justify-between">
-          <div className="text-blue-500 font-mono text-xs">
+          <div className="text-pink-700 font-mono text-xs">
             {lineIndex >= codeLines.length ? 'Compiling: 100%' : `Typing: ${progress}%`}
           </div>
           <div className="text-[#555555] font-mono text-xs">
@@ -117,13 +130,20 @@ export default function Loader({ onDone }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="text-[#111111] font-mono text-sm mb-2">Compiling...</div>
-          <div className="w-32 h-px bg-[#E5E7EB] relative">
+          <div className="text-[#111111] font-mono text-sm mb-2 flex items-center gap-2">
+            <motion.span
+              className="inline-block w-3 h-3 border-2 border-[#111111] border-t-transparent rounded-full"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 0.7, repeat: Infinity, ease: 'linear' }}
+            />
+            <span>Compiling...</span>
+          </div>
+          <div className="w-40 h-1 bg-[#E5E7EB] rounded-full overflow-hidden relative">
             <motion.div
-              className="absolute top-0 left-0 h-full bg-white"
+              className="absolute top-0 left-0 h-full bg-[#111111]"
               initial={{ width: 0 }}
               animate={{ width: '100%' }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7, ease: 'easeInOut' }}
             />
           </div>
         </motion.div>

@@ -69,6 +69,20 @@ export default function SplashS({ onComplete }) {
         ))}
       </div>
 
+      {/* Left & right edge sweeping vertical laser lines */}
+      <motion.div
+        className="absolute top-0 bottom-0 left-0 w-[2.5px] bg-gradient-to-b from-transparent via-[#111111] to-transparent"
+        initial={{ y: '-100%' }}
+        animate={{ y: '100%' }}
+        transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute top-0 bottom-0 right-0 w-[2.5px] bg-gradient-to-b from-transparent via-[#111111] to-transparent"
+        initial={{ y: '100%' }}
+        animate={{ y: '-100%' }}
+        transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
       {/* Left edge vertical pulse bars */}
       <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 flex flex-col gap-2">
         {sideBars.map((i) => (
@@ -93,32 +107,6 @@ export default function SplashS({ onComplete }) {
         ))}
       </div>
 
-      {/* 4 Animated Corner Brackets */}
-      <motion.div
-        className="absolute top-5 left-5 w-10 h-10 border-t-[3px] border-l-[3px] border-[#111111]/85"
-        initial={{ opacity: 0, x: -18, y: -18 }}
-        animate={{ opacity: [0.5, 1, 0.5], x: 0, y: 0, scale: [1, 1.15, 1] }}
-        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute top-5 right-5 w-10 h-10 border-t-[3px] border-r-[3px] border-[#111111]/85"
-        initial={{ opacity: 0, x: 18, y: -18 }}
-        animate={{ opacity: [0.5, 1, 0.5], x: 0, y: 0, scale: [1, 1.15, 1] }}
-        transition={{ duration: 1.6, repeat: Infinity, delay: 0.2, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute bottom-5 left-5 w-10 h-10 border-b-[3px] border-l-[3px] border-[#111111]/85"
-        initial={{ opacity: 0, x: -18, y: 18 }}
-        animate={{ opacity: [0.5, 1, 0.5], x: 0, y: 0, scale: [1, 1.15, 1] }}
-        transition={{ duration: 1.6, repeat: Infinity, delay: 0.4, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute bottom-5 right-5 w-10 h-10 border-b-[3px] border-r-[3px] border-[#111111]/85"
-        initial={{ opacity: 0, x: 18, y: 18 }}
-        animate={{ opacity: [0.5, 1, 0.5], x: 0, y: 0, scale: [1, 1.15, 1] }}
-        transition={{ duration: 1.6, repeat: Infinity, delay: 0.6, ease: 'easeInOut' }}
-      />
-
       {/* Expanding black ripple shockwaves */}
       {[0, 0.65, 1.3].map((delay, idx) => (
         <motion.div
@@ -136,21 +124,6 @@ export default function SplashS({ onComplete }) {
       ))}
 
       <div className="relative flex items-center justify-center w-80 h-80">
-        {/* Rotating geometric squares/diamonds */}
-        <motion.div
-          className="absolute inset-4 border border-[#111111]/25 rounded-2xl"
-          animate={{ rotate: [0, 360], scale: [0.95, 1.05, 0.95] }}
-          transition={{
-            rotate: { duration: 10, repeat: Infinity, ease: 'linear' },
-            scale: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' },
-          }}
-        />
-        <motion.div
-          className="absolute inset-10 border border-[#111111]/30 rounded-xl"
-          animate={{ rotate: [45, -315] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-        />
-
         {/* Multi-layered pulsing aura */}
         <motion.div
           className="absolute inset-6 rounded-full bg-[#111111]/20 blur-3xl"
@@ -205,21 +178,31 @@ export default function SplashS({ onComplete }) {
         <motion.img
           src="/sp-logo.jpg"
           alt="SP Logo"
-          className="relative w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-full shadow-xl"
+          className="relative w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-full shadow-2xl ring-2 ring-[#111111]/20"
           initial={{ scale: 0.2, opacity: 0, rotateY: -90 }}
           animate={{
-            scale: [0.2, 1.12, 0.96, 1],
+            scale: [0.2, 1.15, 0.95, 1.03, 1],
             opacity: 1,
             rotateY: 0,
-            y: [0, -7, 0],
+            y: [0, -8, 0],
           }}
           exit={{ scale: 1.4, opacity: 0, filter: 'blur(6px)' }}
           transition={{
-            scale: { duration: 0.75, ease: 'easeOut' },
+            scale: { duration: 0.85, ease: 'easeOut' },
             rotateY: { duration: 0.7, ease: 'easeOut' },
             opacity: { duration: 0.4 },
-            y: { duration: 1.8, repeat: Infinity, ease: 'easeInOut', delay: 0.75 },
+            y: { duration: 1.6, repeat: Infinity, ease: 'easeInOut', delay: 0.85 },
           }}
+        />
+      </div>
+
+      {/* Bottom animated progress bar */}
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-44 h-1 bg-[#111111]/15 rounded-full overflow-hidden">
+        <motion.div
+          className="h-full bg-[#111111]"
+          initial={{ width: '0%' }}
+          animate={{ width: '100%' }}
+          transition={{ duration: 2.5, ease: 'easeInOut' }}
         />
       </div>
     </motion.div>

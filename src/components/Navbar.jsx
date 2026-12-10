@@ -79,7 +79,7 @@ export default function Navbar({ onNavigate, theme, toggleTheme }) {
           href="/Suganth_G_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="border border-[#444444] bg-white text-[#111111] px-3.5 py-1.5 text-xs font-medium rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors duration-200"
+          className="bg-white text-[#111111] border border-neutral-300 px-4 py-1.5 text-xs font-semibold rounded-lg shadow-sm hover:bg-neutral-100 transition-all duration-200"
         >
           Resume
         </a>
@@ -132,7 +132,7 @@ export default function Navbar({ onNavigate, theme, toggleTheme }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="inline-block border border-[#444444] bg-white text-[#111111] px-4 py-1.5 text-xs font-medium rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors"
+                className="inline-block bg-white text-[#111111] border border-neutral-300 px-4 py-1.5 text-xs font-semibold rounded-lg shadow-sm hover:bg-neutral-100 transition-all duration-200"
               >
                 Resume
               </a>

@@ -205,7 +205,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="w-7 h-7 bg-white text-black rounded-sm flex items-center justify-center hover:opacity-85 transition-opacity"
+              className="w-8 h-8 bg-[#0A66C2] text-white rounded-lg shadow-sm flex items-center justify-center hover:opacity-90 transition-opacity"
             >
               <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -219,7 +219,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="w-7 h-7 bg-white text-black rounded-sm flex items-center justify-center hover:opacity-85 transition-opacity"
+              className="w-8 h-8 bg-[#181717] text-white rounded-lg shadow-sm flex items-center justify-center hover:opacity-90 transition-opacity"
             >
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
@@ -231,7 +231,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
               href="mailto:suagnthg73@gmail.com"
               aria-label="Email"
-              className="w-7 h-7 bg-white text-black rounded-sm flex items-center justify-center hover:opacity-85 transition-opacity"
+              className="w-8 h-8 bg-[#EA4335] text-white rounded-lg shadow-sm flex items-center justify-center hover:opacity-90 transition-opacity"
             >
               <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -240,12 +240,25 @@ export default function Hero() {
             </motion.a>
 
             <motion.a
+              whileHover={{ y: -3, scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
+              href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TakeUForward"
+              title="TakeUForward (TUF)"
+              className="w-8 h-8 bg-[#EE4B2B] text-white rounded-lg shadow-sm flex items-center justify-center text-[10px] font-bold tracking-tight hover:opacity-90 transition-opacity"
+            >
+              TUF
+            </motion.a>
+
+            <motion.a
               whileHover={{ y: -2, scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               href="/Suganth_G_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-[#444444] bg-white text-[#111111] px-3.5 py-1 text-xs font-medium uppercase tracking-wider rounded-sm hover:border-white hover:bg-white hover:text-black transition-colors duration-200 ml-1"
+              className="bg-white text-[#111111] border border-neutral-300 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg shadow-sm hover:bg-neutral-100 transition-all duration-200 ml-1"
             >
               Resume
             </motion.a>
@@ -258,18 +271,18 @@ export default function Hero() {
           className="w-full md:w-2/5 flex justify-center md:justify-end relative"
         >
           <div className="relative flex items-center justify-center">
-            {/* Rotating dashed orbital ring */}
+            {/* Rotating dashed white orbital ring */}
             <motion.div
-              className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-dashed border-[#111111]/40 dark:border-white/30 pointer-events-none"
+              className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-dashed border-white/20 pointer-events-none"
               animate={{ rotate: 360 }}
               transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
             >
-              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#111111] dark:bg-white" />
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-white" />
             </motion.div>
 
-            {/* Pulsing outer ring */}
+            {/* Pulsing outer white ring */}
             <motion.div
-              className="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-[#111111]/25 dark:border-white/20 pointer-events-none"
+              className="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-white/10 pointer-events-none"
               animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.7, 0.35] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             />
@@ -277,7 +290,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative z-10 rounded-full border-2 border-[#111111] dark:border-white/80 p-3"
+              className="relative z-10"
             >
               <DeveloperIllustration />
             </motion.div>
