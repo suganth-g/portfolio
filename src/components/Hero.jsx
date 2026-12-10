@@ -258,18 +258,18 @@ export default function Hero() {
           className="w-full md:w-2/5 flex justify-center md:justify-end relative"
         >
           <div className="relative flex items-center justify-center">
-            {/* Rotating dashed white orbital ring */}
+            {/* Rotating dashed orbital ring */}
             <motion.div
-              className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-dashed border-white/20 pointer-events-none"
+              className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-dashed border-[#111111]/40 dark:border-white/30 pointer-events-none"
               animate={{ rotate: 360 }}
               transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
             >
-              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-white" />
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#111111] dark:bg-white" />
             </motion.div>
 
-            {/* Pulsing outer white ring */}
+            {/* Pulsing outer ring */}
             <motion.div
-              className="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-white/10 pointer-events-none"
+              className="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-[#111111]/25 dark:border-white/20 pointer-events-none"
               animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.7, 0.35] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             />
@@ -277,7 +277,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative z-10"
+              className="relative z-10 rounded-full border-2 border-[#111111] dark:border-white/80 p-3"
             >
               <DeveloperIllustration />
             </motion.div>

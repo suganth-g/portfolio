@@ -2,17 +2,23 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
 const codeLines = [
-  '#include <iostream>',
-  'using namespace std;',
+  'import java.util.*;',
   '',
-  'int main() {',
-  '  cout << "Loading portfolio..." << endl;',
-  '  ',
-  '  // Initialize components',
-  '  Portfolio portfolio;',
-  '  portfolio.load();',
-  '  ',
-  '  return 0;',
+  'public class Portfolio {',
+  '  private String owner = "Suganth";',
+  '  private String role = "Java Developer";',
+  '',
+  '  public void load() {',
+  '    System.out.println("Initializing " + owner + " Portfolio...");',
+  '    List<String> modules = Arrays.asList("Hero", "Experience", "Skills", "Projects");',
+  '    modules.forEach(m -> System.out.println("Loading module: " + m));',
+  '    System.out.println("Access granted. Opening portfolio...");',
+  '  }',
+  '',
+  '  public static void main(String[] args) {',
+  '    Portfolio portfolio = new Portfolio();',
+  '    portfolio.load();',
+  '  }',
   '}',
 ]
 
@@ -38,7 +44,7 @@ export default function Loader({ onDone }) {
     if (charIndex < currentLine.length) {
       const t = setTimeout(() => {
         setCharIndex(c => c + 1)
-      }, 1 + Math.random() * 5)
+      }, 12 + Math.random() * 10)
       return () => clearTimeout(t)
     }
 
@@ -56,14 +62,14 @@ export default function Loader({ onDone }) {
   return (
     <div className="w-full h-screen bg-white flex flex-col items-center justify-center p-4">
       <motion.div
-        className="w-full max-w-lg bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
+        className="w-full max-w-2xl bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         {/* Title bar */}
         <div className="bg-white border-b border-[#E5E7EB] px-4 py-2 flex items-center justify-between">
-          <div className="text-[#111111] font-mono text-sm">portfolio.cpp</div>
+          <div className="text-[#111111] font-mono text-sm">Portfolio.java</div>
           <div className="flex space-x-2">
             <div className="w-3 h-3 rounded-full border border-[#444444]" />
             <div className="w-3 h-3 rounded-full border border-[#444444]" />
@@ -72,7 +78,7 @@ export default function Loader({ onDone }) {
         </div>
 
         {/* Code area */}
-        <div className="bg-white p-4 font-mono text-sm h-72 overflow-hidden">
+        <div className="bg-white p-4 font-mono text-sm h-96 overflow-hidden">
           <div className="h-full overflow-hidden">
             {displayedLines.map((line, i) => (
               <div key={i} className="flex">

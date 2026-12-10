@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import SplashS from './components/SplashS'
 import Loader from './components/Loader'
-import WelcomeIntro from './components/WelcomeIntro'
 import BackgroundFX from './components/BackgroundFX'
 import Navbar from './components/Navbar'
 import LeftSidebar from './components/LeftSidebar'
@@ -67,9 +67,7 @@ function MainLayout({ theme, toggleTheme }) {
 }
 
 export default function App() {
-  const [stage, setStage] = useState(() => {
-    return localStorage.getItem('portfolio-visited') === 'true' ? 'welcome' : 'loader'
-  })
+  const [stage, setStage] = useState('splash')
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('portfolio-theme') || 'light'
   })
@@ -90,13 +88,13 @@ export default function App() {
 
   return (
     <AnimatePresence mode="wait">
-      {stage === 'loader' && (
-        <Loader key="loader" onDone={() => setStage('welcome')} />
+      {stage === 'splash' && (
+        <SplashS key="splash" onComplete={() => setStage('loader')} />
       )}
-      {stage === 'welcome' && (
-        <WelcomeIntro
-          key="welcome"
-          onComplete={() => {
+      {stage === 'loader' && (
+        <Loader
+          key="loader"
+          onDone={() => {
             localStorage.setItem('portfolio-visited', 'true')
             setStage('main')
           }}
