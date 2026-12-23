@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import BackgroundFX from './BackgroundFX'
 
 const codeLines = [
   'import java.util.*;',
@@ -60,22 +61,24 @@ export default function Loader({ onDone }) {
 
   return (
     <div className="relative w-full h-screen bg-white flex flex-col items-center justify-center p-4 overflow-hidden">
+      <BackgroundFX />
+
       {/* Top & bottom sweeping black lines */}
       <motion.div
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#111111] to-transparent"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#111111] to-transparent z-10"
         initial={{ x: '-100%' }}
         animate={{ x: '100%' }}
         transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#111111] to-transparent"
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#111111] to-transparent z-10"
         initial={{ x: '100%' }}
         animate={{ x: '-100%' }}
         transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       <motion.div
-        className="relative w-full max-w-lg bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
+        className="relative z-10 w-full max-w-lg bg-white border border-[#E5E7EB] rounded shadow-lg overflow-hidden"
         initial={{ opacity: 0, y: 24, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -125,7 +128,7 @@ export default function Loader({ onDone }) {
       {/* Compiling bar */}
       {lineIndex >= codeLines.length && (
         <motion.div
-          className="mt-6 flex flex-col items-center"
+          className="relative z-10 mt-6 flex flex-col items-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
